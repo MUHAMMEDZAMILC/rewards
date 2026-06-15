@@ -68,37 +68,53 @@ class _PendingRewardsScreenState extends State<PendingRewardsScreen>
   }
 
   PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      backgroundColor: AppTheme.backgroundDark,
-      leading: GestureDetector(
-        onTap: () => Navigator.maybePop(context),
-        child: Container(
-          margin: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppTheme.surfaceColor,
-            borderRadius: BorderRadius.circular(12),
+    return PreferredSize(
+      preferredSize: const Size.fromHeight(kToolbarHeight),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppTheme.backgroundDark,
+          border: Border(
+            bottom: BorderSide(
+              color: AppTheme.cashGreen.withValues(alpha: 0.12),
+              width: 1,
+            ),
           ),
-          child: const Icon(Icons.arrow_back_ios_new_rounded,
-              size: 18, color: Colors.white),
+        ),
+        child: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: GestureDetector(
+            onTap: () => Navigator.maybePop(context),
+            child: Container(
+              margin: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceColor,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.arrow_back_ios_new_rounded,
+                  size: 18, color: Colors.white),
+            ),
+          ),
+          title: const Text('Brand Deals'),
+          actions: [
+            Container(
+              margin: const EdgeInsets.only(right: 12),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceColor,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: IconButton(
+                icon: const Icon(Icons.help_outline_rounded,
+                    size: 20, color: Colors.white70),
+                onPressed: _showHelpDialog,
+                padding: const EdgeInsets.all(8),
+                constraints:
+                    const BoxConstraints(minWidth: 40, minHeight: 40),
+              ),
+            ),
+          ],
         ),
       ),
-      title: const Text('Brand Deals'),
-      actions: [
-        Container(
-          margin: const EdgeInsets.only(right: 12),
-          decoration: BoxDecoration(
-            color: AppTheme.surfaceColor,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: IconButton(
-            icon: const Icon(Icons.help_outline_rounded,
-                size: 20, color: Colors.white70),
-            onPressed: _showHelpDialog,
-            padding: const EdgeInsets.all(8),
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-          ),
-        ),
-      ],
     );
   }
 

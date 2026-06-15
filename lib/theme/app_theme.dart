@@ -9,9 +9,10 @@ class AppTheme {
   static const Color textSecondary = Color(0xFFB0B0CC);
 
   // Reward type colors
-  static const Color cashGreen = Color(0xFF00C853);
-  static const Color cashGreenLight = Color(0xFF69F0AE);
+  static const Color cashGreen = Color(0xFF00E676);
+  static const Color cashGreenLight = Color(0xFFB9F6CA);
   static const Color cashGreenDark = Color(0xFF00701A);
+  static const Color cashGreenMid = Color(0xFF00C853);
 
   static const Color goldColor = Color(0xFFFFD700);
   static const Color goldLight = Color(0xFFFFF176);
@@ -30,7 +31,8 @@ class AppTheme {
     switch (type) {
       case RewardType.cash:
         return const LinearGradient(
-          colors: [cashGreenDark, cashGreen, cashGreenLight],
+          colors: [cashGreenDark, cashGreenMid, cashGreen, cashGreenLight],
+          stops: [0.0, 0.3, 0.7, 1.0],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         );

@@ -149,7 +149,7 @@ class _RewardRevealPageState extends State<_RewardRevealPage>
             IgnorePointer(
               child: AnimatedBuilder(
                 animation: _confettiCtrl,
-                builder: (_, __) => CustomPaint(
+                builder: (ctx, _) => CustomPaint(
                   painter: _ConfettiPainter(
                     progress: _confettiProgress.value,
                     primaryColor:
@@ -165,7 +165,7 @@ class _RewardRevealPageState extends State<_RewardRevealPage>
             child: AnimatedBuilder(
               animation: Listenable.merge(
                   [_scaleCtrl, _flipCtrl, _glowCtrl]),
-              builder: (_, __) {
+              builder: (ctx, _) {
                 final flip = _flipAngle.value;
                 final showBack = flip > math.pi / 2;
                 // Counter-rotate back face so it isn't mirrored
@@ -254,7 +254,7 @@ class _FrontCardState extends State<_FrontCard>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _shimmer,
-      builder: (_, __) {
+      builder: (ctx, _) {
         final v = _shimmer.value;
         return Container(
           width: 300,
